@@ -3,17 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090d">
-  <title>Iron Reverberation</title>
+  <meta name="theme-color" content="#09080d">
+  <title>Pressure &amp; Percussion</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="game-shell" aria-label="Iron Reverberation game">
-    <canvas id="gameCanvas" aria-label="Pressure and percussion amphitheater"></canvas>
-    <div class="top-hud" aria-hidden="true">
-      <div class="brand-mark">IR</div>
-      <div class="phase-readout"><span>PHASE</span><strong>01</strong></div>
-    </div>
+  <main id="gameShell" class="game-shell">
+    <canvas id="gameCanvas" tabindex="0" aria-label="Pressure and Percussion game arena"></canvas>
+
+    <header class="hud" id="hud">
+      <div class="hud-brand"><span class="sigil">P/P</span><div><small>AMPHITHEATER</small><strong id="levelName">STEAM APPRENTICE</strong></div></div>
+      <div class="objective"><small>OBJECTIVE</small><strong id="objectiveText">Balance the core</strong><span id="timerText">01:15</span></div>
+      <div class="hud-actions"><button id="pauseBtn" class="icon-button" title="Pause (ESC)">Ⅱ</button><button id="soundBtn" class="icon-button" title="Sound">♫</button></div>
+    </header>
+
+    <section id="nodeHud" class="node-hud" aria-label="Pressure nodes"></section>
+
+    <aside class="controls-panel">
+      <div><kbd>A</kbd><kbd>D</kbd><span>BALANCE</span></div>
+      <div><kbd>W</kbd><kbd>S</kbd><span>PRESSURE</span></div>
+      <div><kbd>SPACE</kbd><span>STRIKE</span></div>
+    </aside>
+
+    <section id="screen" class="screen active">
+      <div id="menuCard" class="menu-card">
+        <p class="eyebrow">THE BRASSEN ACOLYTE ARCHIVES</p>
+        <h1>PRESSURE<br><em>&amp;</em> PERCUSSION</h1>
+        <p class="subtitle">Control the sterilization engines. Keep the crystals intact.</p>
+        <div id="mainMenu" class="menu-view">
+          <button class="primary-button" data-action="show-levels">ENTER THE AMPHITHEATER</button>
+          <div class="menu-row">
+            <button class="text-button" data-action="show-instructions">HOW TO PLAY</button>
+            <button class="text-button" data-action="show-settings">SETTINGS</button>
+          </div>
+        </div>
+        <div id="levelsView" class="menu-view hidden">
+          <h2>SELECT LEVEL</h2>
+          <div class="level-grid">
+            <button class="level-button" data-level="0"><span>01</span><div><strong>STEAM APPRENTICE</strong><small>Pressure basics</small></div></button>
+            <button class="level-button" data-level="1"><span>02</span><div><strong>RHYTHMIC INSTABILITY</strong><small>Off-beat resonance</small></div></button>
+            <button class="level-button" data-level="2"><span>03</span><div><strong>RESONANCE CORE</strong><small>Cascading chamber</small></div></button>
+          </div>
+          <button class="back-button" data-action="show-main">← MAIN MENU</button>
+        </div>
+        <div id="instructionsView" class="menu-view hidden">
+          <h2>OPERATOR'S NOTES</h2>
+          <div class="instruction-grid">
+            <p><b>1–4</b><span>Select a pressure node</span></p>
+            <p><b>W / S</b><span>Open or close its valve</span></p>
+            <p><b>A / D</b><span>Adjust balancing beams</span></p>
+            <p><b>SPACE</b><span>Strike the mallet</span></p>
+            <p><b>ESC</b><span>Pause operation</span></p>
+          </div>
+          <p class="tip">Keep gauges in the cyan safe band. Prevent crystals from reaching the floor.</p>
+          <button class="back-button" data-action="show-main">← MAIN MENU</button>
+        </div>
+        <div id="settingsView" class="menu-view hidden">
+          <h2>SETTINGS</h2>
+          <label class="setting">MASTER VOLUME <input id="volumeRange" type="range" min="0" max="100" value="35"></label>
+          <label class="setting"><span>SCREEN SHAKE</span><input id="shakeToggle" type="checkbox" checked></label>
+          <button class="back-button" data-action="show-main">← MAIN MENU</button>
+        </div>
+        <div id="pauseView" class="menu-view hidden">
+          <h2>OPERATION PAUSED</h2>
+          <button class="primary-button" data-action="resume">RESUME</button>
+          <button class="text-button" data-action="restart">RESTART LEVEL</button>
+          <button class="text-button" data-action="show-levels">LEVEL SELECT</button>
+        </div>
+        <div id="resultView" class="menu-view hidden">
+          <p id="resultEyebrow" class="eyebrow">PROCESS COMPLETE</p>
+          <h2 id="resultTitle">CHAMBER STABLE</h2>
+          <p id="resultText" class="tip"></p>
+          <button id="nextButton" class="primary-button" data-action="next">NEXT LEVEL</button>
+          <button class="text-button" data-action="restart">RETRY</button>
+          <button class="text-button" data-action="show-levels">LEVEL SELECT</button>
+        </div>
+      </div>
+    </section>
   </main>
   <script src="main.js"></script>
 </body>
